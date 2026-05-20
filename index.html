@@ -2,635 +2,856 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Guamaprint - Catálogo</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guamaprint - Gráfica Rápida</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
+        /* ================================================================
+           VARIÁVEIS GLOBAIS DE CORES E TAMANHOS
+           ================================================================ */
         :root {
-            --fundo-body: #0a0a0f;
-            --fundo-card: #0e0a1c;
-            --fundo-header: #05030a;
-            --fundo-sidebar: #0c0718;
-            --borda: #2f2150;
-            --destaque: #aa66ff;
-            --destaque-grad: linear-gradient(95deg, #6a2ad0, #9f4dff);
-            --texto-primario: #e0e0f0;
-            --texto-claro: #cfc3f0;
-            --texto-suave: #b5a7d9;
-            --preco: #a3ffc2;
-            --banner-bg: linear-gradient(135deg, #0b0710 0%, #1a0f2e 100%);
-            --logo-grad: linear-gradient(135deg, #e5d9ff, #b87cff);
-            --max-width: 1400px;
-            --gap-padrao: 1.5rem;
+            --preto-profundo: #0a0a0c; /* Fundo principal */
+            --preto-medio: #111116;    /* Fundo de cards e footer */
+            --roxo-espacial: #1a0a2e;  /* Elementos em destaque */
+            --roxo-medio: #2d1b4e;     /* Hover e barras */
+            --roxo-claro: #3d2a5c;     /* Detalhes */
+            --roxo-destaque: #6b3fa0;  /* Botões e links */
+            --roxo-brilho: #9b5de5;    /* Ícones e destaques */
+            --texto-claro: #e0dce8;    /* Texto principal */
+            --texto-cinza: #a09ab5;    /* Texto secundário */
+            --borda-roxa: #3d2a5c;     /* Bordas sutis */
+            --nav-max-width: 560px;    /* Largura da barra de navegação central */
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background: var(--fundo-body);
-            color: var(--texto-primario);
-            font-family: system-ui, 'Segoe UI', 'Inter', sans-serif;
+            background-color: var(--preto-profundo);
+            color: var(--texto-claro);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        .banner-wrapper { background: var(--banner-bg); width: 100%; }
-        .banner-content { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gap-padrao); }
-        .banner-img { width: 100%; max-height: 250px; object-fit: cover; display: block; }
-        .header { background: var(--fundo-header); border-bottom: 1px solid #3a2a5a; width: 100%; }
-        .header-content {
-            max-width: var(--max-width); margin: 0 auto; padding: 0.8rem var(--gap-padrao);
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-        }
-        .logo-group { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
-        .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-img { height: 48px; width: auto; max-width: 140px; object-fit: contain; border-radius: 12px; background: #1e102f; padding: 5px; }
-        .logo-text { font-size: 1.4rem; font-weight: 700; background: var(--logo-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .logo-text small { font-size: 0.65rem; display: block; color: #b8a0ff; }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .social-buttons { display: flex; gap: 12px; }
-        .btn-whatsapp, .btn-instagram {
-            display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px;
-            border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.85rem;
-            background: #1e1236; color: #e0d0ff; border: 1px solid #6a3ea0; transition: 0.2s;
-        }
-        .btn-whatsapp:hover { background: #25D366; color: #0a0a0a; border-color: #25D366; }
-        .btn-instagram:hover { background: #d62976; color: white; border-color: #d62976; }
-
-        .btn-carrinho {
-            background: none;
-            border: 1px solid #6a3ea0;
-            color: #e0d0ff;
-            font-size: 1.3rem;
-            padding: 6px 14px;
-            border-radius: 40px;
-            cursor: pointer;
-            position: relative;
-            transition: 0.2s;
-            background: #1e1236;
-        }
-        .btn-carrinho:hover {
-            background: var(--destaque-grad);
-            color: white;
-            border-color: var(--destaque);
-        }
-        .carrinho-badge {
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            background: #ff4d6d;
-            color: white;
-            font-size: 0.7rem;
-            font-weight: bold;
-            border-radius: 20px;
-            padding: 2px 6px;
-            min-width: 18px;
-            text-align: center;
-        }
-
-        .main-container {
-            max-width: var(--max-width); width: 100%; margin: var(--gap-padrao) auto;
-            padding: 0 var(--gap-padrao); display: flex; flex-wrap: wrap; gap: 2rem; flex: 1;
-        }
-        .categorias-sidebar {
-            flex: 1.2; min-width: 180px; background: var(--fundo-sidebar);
-            border-radius: 28px; padding: 1.2rem 0.8rem; border: 1px solid var(--borda); height: fit-content;
-        }
-        .categorias-sidebar h3 { font-size: 1.2rem; margin-bottom: 1rem; color: #c9b2ff; border-left: 4px solid var(--destaque); padding-left: 12px; }
-        .categoria-item {
-            display: flex; align-items: center; gap: 12px; width: 100%;
-            background: transparent; border: none; padding: 8px 12px; margin: 5px 0;
-            font-size: 0.9rem; font-weight: 500; border-radius: 32px; cursor: pointer;
-            color: var(--texto-claro); transition: 0.2s;
-        }
-        .categoria-item i { width: 22px; }
-        .categoria-item:hover { background: #221c3a; color: white; }
-        .categoria-item.ativa { background: var(--destaque-grad); color: white; box-shadow: 0 4px 12px rgba(106,42,208,0.3); }
-        .produtos-area { flex: 3; min-width: 240px; }
-        .busca-wrapper {
-            background: #0d091a; border-radius: 60px; border: 1px solid #4a2c7a;
-            padding: 4px 4px 4px 18px; display: flex; margin-bottom: 1.8rem;
-        }
-        .busca-wrapper input {
-            flex: 1; background: transparent; border: none; padding: 10px 8px;
-            font-size: 0.9rem; outline: none; color: #f0eaff;
-        }
-        .busca-wrapper input::placeholder { color: #8a76b0; }
-        .busca-wrapper button {
-            background: linear-gradient(135deg, #693bc2, #431c7a); border: none;
-            padding: 0 22px; border-radius: 50px; color: white; font-weight: 600; cursor: pointer;
-        }
-        .busca-wrapper button:hover { background: #8a4dff; }
-        .produtos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--gap-padrao); }
-        .card-produto {
-            background: var(--fundo-card); border-radius: 28px; overflow: hidden;
-            border: 1px solid #2e1f4e; display: flex; flex-direction: column; transition: 0.25s;
-            cursor: pointer;
-        }
-        .card-produto:hover { transform: translateY(-4px); border-color: var(--destaque); box-shadow: 0 15px 25px -12px rgba(170,102,255,0.2); }
-        .img-produto { height: 150px; background: #100b22; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #bc8aff; }
-        .info-produto { padding: 1rem 1rem 1.2rem; flex: 1; }
-        .info-produto h4 { font-size: 1.1rem; margin-bottom: 6px; color: #e6d9ff; }
-        .info-produto p { font-size: 0.8rem; color: var(--texto-suave); margin: 8px 0; }
-        .preco { font-weight: bold; color: var(--preco); font-size: 0.95rem; margin-top: 8px; }
-        .footer { background: #04020a; padding: 1.5rem 1rem; margin-top: 1.5rem; border-top: 1px solid var(--borda); text-align: center; }
-        .footer-container { max-width: var(--max-width); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .footer-info p { margin: 4px 0; font-size: 0.85rem; }
-        .footer-copy { font-size: 0.75rem; opacity: 0.7; }
-
-        /* ============ MODAIS ============ */
-        .modal {
-            display: none;
+        /* ── Barra RGB animada no topo ── */
+        .rgb-bar {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 1000;
-            align-items: center; justify-content: center;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1200; /* Acima de tudo */
+            height: 4px;
+            background: linear-gradient(90deg,
+                    #ff0000, #ff8800, #ffff00, #00ff00,
+                    #00ffff, #0088ff, #0000ff, #8800ff, #ff00ff);
+            background-size: 200% 100%;
+            animation: rgb-flow 6s linear infinite;
+            box-shadow: 0 0 12px rgba(155, 93, 229, 0.6);
         }
-        .modal.ativo { display: flex; }
-        .modal-content {
-            background: #1a102b;
-            border: 1px solid var(--borda);
-            border-radius: 24px;
-            padding: 1.5rem;
-            max-width: 420px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
+
+        @keyframes rgb-flow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* ── Cabeçalho com a logo ── */
+        .site-header {
+            margin-top: 4px; /* Compensa a altura da barra RGB */
+            background: linear-gradient(180deg, var(--preto-medio) 0%, var(--preto-profundo) 100%);
+            padding: 20px 0 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--borda-roxa);
             position: relative;
-            animation: modalEntrada 0.3s ease;
+            z-index: 1000;
         }
-        @keyframes modalEntrada {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .logo-container {
+            display: inline-block;
+            transition: transform 0.3s ease, filter 0.3s ease;
         }
-        .modal-close {
-            position: absolute;
-            top: 12px; right: 16px;
-            background: none; border: none; color: #c9b2ff;
-            font-size: 1.3rem; cursor: pointer;
+        .logo-container:hover {
+            transform: scale(1.04);
+            filter: drop-shadow(0 0 18px rgba(155, 93, 229, 0.7));
         }
-        .modal-produto .img-produto {
-            height: 120px;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            border-radius: 18px;
+        /*
+          LOGO DA EMPRESA
+          Substitua o src abaixo pelo caminho da sua imagem real.
+          Exemplo: src="logo.png"
+        */
+        .logo-img {
+            height: 60px;          /* Altura fixa, a largura se ajusta automaticamente */
+            width: auto;
+            max-width: 280px;      /* Limite máximo para não estourar em telas pequenas */
+            object-fit: contain;   /* Garante que a logo não distorça */
         }
-        .modal-produto h3 { color: #e6d9ff; }
-        .modal-produto .preco {
-            font-size: 1.1rem;
-            margin: 0.5rem 0 1rem;
+
+        /* ── Barra de navegação principal (régua centralizada) ── */
+        .nav-regua-wrapper {
+            position: sticky;
+            top: 4px;
+            z-index: 1050;
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
         }
-        /* Controles de quantidade com + e - */
-        .quantidade-controle {
+        .nav-regua {
+            background: var(--roxo-espacial);
+            border: 1px solid rgba(155, 93, 229, 0.4);
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(107, 63, 160, 0.5);
+            width: 100%;
+            max-width: var(--nav-max-width);
+            margin: 8px 0;
+            backdrop-filter: blur(6px);
+        }
+        .nav-regua .nav-btns {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            height: 48px;
+        }
+        .nav-regua .nav-btn {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin: 1.2rem 0;
-        }
-        .quantidade-controle button {
-            background: #2a1a4a;
-            border: 1px solid #6a3ea0;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 1.2rem;
+            height: 100%;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .quantidade-controle button:hover {
-            background: var(--destaque);
-            border-color: var(--destaque);
-        }
-        .quantidade-controle span {
-            font-size: 1.3rem;
-            font-weight: bold;
-            min-width: 40px;
-            text-align: center;
-        }
-        .btn-adicionar, .btn-finalizar, .btn-remover {
-            background: var(--destaque-grad);
+            transition: all 0.25s ease;
+            color: var(--texto-cinza);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            gap: 5px;
+            background: none;
             border: none;
-            padding: 12px 22px;
-            border-radius: 40px;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-            transition: 0.2s;
+            outline: none;
+            white-space: nowrap;
+            padding: 0 6px;
         }
-        .btn-remover {
-            background: #3a2a5a;
-            margin-top: 4px;
+        .nav-regua .nav-btn i { font-size: 1.2rem; }
+        .nav-regua .nav-btn:hover {
+            color: #fff;
+            background: rgba(155, 93, 229, 0.2);
+            border-radius: 30px;
+            text-shadow: 0 0 8px rgba(155, 93, 229, 0.9);
         }
-        .modal-carrinho .carrinho-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid #2f2150;
-        }
-        .modal-carrinho .carrinho-total {
-            font-weight: bold;
-            margin: 1rem 0;
-            font-size: 1.1rem;
+        .nav-regua .nav-btn:active { background: rgba(155, 93, 229, 0.35); }
+        .nav-regua .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(155, 93, 229, 0.4);
+            border-radius: 1px;
+            flex-shrink: 0;
         }
 
-        /* =============== RESPONSIVIDADE =============== */
-        @media (max-width: 780px) {
-            .header-content { flex-direction: column; text-align: center; padding: 0.8rem 1rem; }
-            .logo-group { justify-content: center; }
-            .header-actions { width: 100%; justify-content: center; flex-wrap: wrap; }
-            .social-buttons { justify-content: center; }
-            .categorias-sidebar {
-                overflow: visible;
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.5rem;
-                padding: 1rem;
-                border-radius: 24px;
-            }
-            .categorias-sidebar h3 { grid-column: 1 / -1; margin-bottom: 0.5rem; }
-            .categoria-item { justify-content: center; padding: 8px 6px; font-size: 0.85rem; }
-            .produtos-grid { grid-template-columns: 1fr; gap: 1rem; }
-            .main-container { flex-direction: column; gap: 1.2rem; padding: 0 1rem; }
-            .banner-content, .footer-container { padding-left: 1rem; padding-right: 1rem; }
+        /* Barra de busca expansível (abaixo da régua) */
+        .search-bar-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 0 16px;
         }
-        @media (max-width: 550px) {
-            .banner-img { max-height: 150px;}
-            .logo-img { height: 36px; }
-            .logo-text { font-size: 1.1rem; }
-            .logo-text small { font-size: 0.6rem; }
-            .btn-whatsapp, .btn-instagram { padding: 4px 10px; font-size: 0.7rem; gap: 5px; }
-            .categorias-sidebar { gap: 0.4rem; padding: 0.8rem; }
-            .categoria-item { padding: 6px 4px; font-size: 0.8rem; gap: 6px; }
-            .produtos-grid { gap: 0.8rem; }
-            .img-produto { height: 120px; font-size: 2.5rem; }
-            .info-produto { padding: 0.8rem; }
-            .info-produto h4 { font-size: 1rem; }
-            .info-produto p { font-size: 0.75rem; }
-            .preco { font-size: 0.9rem; }
+        .search-bar-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin 0.4s ease, padding 0.4s ease;
+            background: var(--roxo-medio);
+            border-radius: 30px;
+            margin-top: 4px;
+            width: 100%;
+            max-width: var(--nav-max-width);
+            padding: 0 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .search-bar-container.open {
+            max-height: 70px;
+            margin-top: 8px;
+            padding: 10px 16px;
+        }
+        .search-bar-inner {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .search-bar-inner input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--borda-roxa);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .search-bar-inner input:focus {
+            border-color: var(--roxo-destaque);
+            box-shadow: 0 0 14px rgba(155, 93, 229, 0.5);
+        }
+        .search-bar-inner input::placeholder { color: #7a7290; }
+        .search-bar-inner button {
+            background: var(--roxo-destaque);
+            border: none;
+            color: #fff;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .search-bar-inner button:hover {
+            background: var(--roxo-brilho);
+            box-shadow: 0 0 16px rgba(155, 93, 229, 0.8);
+        }
+
+        /* ── Offcanvas (menus laterais) ── */
+        .offcanvas {
+            z-index: 1070 !important; /* Garante sobreposição sobre o conteúdo */
+        }
+        .offcanvas-backdrop {
+            z-index: 1065 !important;
+        }
+        /* Estilo do menu esquerdo */
+        .offcanvas-custom {
+            background: linear-gradient(180deg, #120821 0%, #0a0514 100%);
+            color: var(--texto-claro);
+            border-right: 1px solid var(--borda-roxa);
+        }
+        /* Estilo do menu direito */
+        .offcanvas-custom-right {
+            background: linear-gradient(180deg, #120821 0%, #0a0514 100%);
+            color: var(--texto-claro);
+            border-left: 1px solid var(--borda-roxa);
+        }
+        .offcanvas-custom .offcanvas-header,
+        .offcanvas-custom-right .offcanvas-header {
+            border-bottom: 1px solid rgba(155, 93, 229, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .offcanvas-custom .offcanvas-title,
+        .offcanvas-custom-right .offcanvas-title {
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .offcanvas-custom .btn-close,
+        .offcanvas-custom-right .btn-close {
+            filter: invert(1) brightness(1.8);
+        }
+        .offcanvas-body .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(155, 93, 229, 0.2);
+            color: var(--texto-cinza);
+            padding: 14px 20px;
+            font-size: 1rem;
+            transition: all 0.25s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .offcanvas-body .list-group-item:hover {
+            background: rgba(155, 93, 229, 0.15);
+            color: #fff;
+        }
+        .offcanvas-body .list-group-item i {
+            font-size: 1.2rem;
+            color: var(--roxo-brilho);
+        }
+
+        /* ── Conteúdo principal ── */
+        .main-content {
+            flex: 1;
+            padding-bottom: 30px;
+        }
+
+        /*
+          CARROSSEL DE BANNERS (ESTILO MAIS QUADRADO - 4:3)
+          O carrossel está dentro de um container Bootstrap, alinhado com os produtos.
+        */
+        .carousel-section {
+            padding: 24px 0 8px; /* Ajuste de padding, o container já tem padding interno */
+        }
+        .carousel-banner {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+            margin: 0 auto;
+            /* Não definimos largura máxima fixa; ela é limitada pelo container pai (Bootstrap) */
+        }
+        .banner-slide {
+            width: 100%;
+            aspect-ratio: 4 / 3;  /* Proporção mais quadrada (antes era 16/7) */
+            background: linear-gradient(135deg, #1a0a2e, #2d1b4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            border-radius: 24px;
+            border: 2px solid rgba(155, 93, 229, 0.3);
+        }
+        /* Variações de cores para cada slide */
+        .banner-slide.slide-1 { background: linear-gradient(135deg, #1a0a2e, #3d1a4e); }
+        .banner-slide.slide-2 { background: linear-gradient(135deg, #0d1b2a, #1b3a5c); }
+        .banner-slide.slide-3 { background: linear-gradient(135deg, #1a0a20, #3d1a40); }
+        .banner-slide.slide-4 { background: linear-gradient(135deg, #0f0a1e, #2a1a4e); }
+
+        .banner-slide .banner-icon {
+            font-size: 4.5rem;    /* Levemente reduzido para caber melhor no 4:3 */
+            margin-bottom: 12px;
+            filter: drop-shadow(0 8px 12px black);
+        }
+        .banner-slide h3 {
+            font-weight: 700;
+            font-size: 1.8rem;    /* Ajustado */
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .banner-slide p {
+            color: var(--texto-cinza);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        .badge-promo-slide {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff3c5c;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 60, 92, 0.6);
+            z-index: 5;
+        }
+        /* Controles do carrossel */
+        .carousel-control-prev, .carousel-control-next {
+            width: 48px;
+            height: 48px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 12px;
+            backdrop-filter: blur(4px);
+        }
+        .carousel-indicators [data-bs-target] {
+            background-color: var(--roxo-brilho);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 6px;
+        }
+
+        /* ── Seção de produtos ── */
+        .products-section {
+            padding: 20px 0 40px;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--roxo-brilho), transparent);
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            color: var(--texto-cinza);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        /* Cards de produto */
+        .product-card {
+            background: var(--preto-medio);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(155, 93, 229, 0.2);
+            transition: all 0.35s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            border-color: var(--roxo-destaque);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(155, 93, 229, 0.3);
+            transform: translateY(-4px);
+        }
+        .product-card .product-img {
+            height: 170px;
+            background: linear-gradient(135deg, #1a0a2e, #2d1b4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.3rem;
+            color: var(--roxo-brilho);
+        }
+        .product-card .product-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card .product-body h5 {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+        .product-card .product-body p {
+            color: var(--texto-cinza);
+            font-size: 0.85rem;
+            margin: 0 0 12px;
+            flex: 1;
+        }
+        .product-card .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--roxo-brilho);
+        }
+        .product-card .product-price small {
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: var(--texto-cinza);
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        /* ── Rodapé ── */
+        .site-footer {
+            background: var(--preto-medio);
+            border-top: 2px solid var(--borda-roxa);
+            padding: 35px 0 20px;
+            color: var(--texto-cinza);
+            font-size: 0.9rem;
+        }
+        .site-footer h5 {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 14px;
+            font-size: 1rem;
+            letter-spacing: 0.4px;
+        }
+        .site-footer .payment-icons i {
+            font-size: 1.7rem;
+            margin-right: 8px;
+            color: #b09ccf;
+            transition: color 0.3s;
+        }
+        .site-footer .payment-icons i:hover { color: #fff; }
+        .site-footer .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(155, 93, 229, 0.2);
+            color: #b09ccf;
+            font-size: 1.2rem;
+            margin-right: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .site-footer .social-icons a:hover {
+            background: var(--roxo-destaque);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(155, 93, 229, 0.7);
+            transform: translateY(-2px);
+        }
+        .site-footer .contact-info li {
+            list-style: none;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+        }
+        .site-footer .contact-info i {
+            color: var(--roxo-brilho);
+            width: 20px;
+            text-align: center;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(155, 93, 229, 0.2);
+            margin-top: 28px;
+            padding-top: 14px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6e6580;
+            font-weight: 400;
+        }
+        .footer-bottom p { margin: 0; font-weight: 400; }
+        .footer-bottom strong { font-weight: 500; }
+
+        /* ── Responsividade ── */
+        @media (max-width: 768px) {
+            .nav-regua .nav-btn { font-size: 0.8rem; }
+            .banner-slide h3 { font-size: 1.4rem; }
+            .banner-slide .banner-icon { font-size: 3.5rem; }
         }
     </style>
 </head>
 <body>
-    <div class="banner-wrapper">
-        <div class="banner-content">
-            <img class="banner-img" src="banner.png" alt="Banner Guamaprint" loading="lazy">
-        </div>
-    </div>
 
-    <header class="header">
-        <div class="header-content">
-            <div class="logo-group">
-                <div class="logo-area">
-                    <img class="logo-img" src="logo.png" alt="Logo Guamaprint" loading="lazy">
-                    <div class="logo-text">Guamaprint <small>Comunicação Visual & Gráfica rápida</small></div>
-                </div>
-            </div>
-            <div class="header-actions">
-                <div class="social-buttons">
-                    <a href="https://wa.me/5591993405232?text=Olá! Quero um orçamento" class="btn-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                    <a href="https://instagram.com/guamaprint" class="btn-instagram" target="_blank" rel="noopener" aria-label="Visitar Instagram"><i class="fab fa-instagram"></i> Instagram</a>
-                </div>
-                <button class="btn-carrinho" id="btnCarrinho" aria-label="Abrir carrinho">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="carrinho-badge" id="carrinhoBadge">0</span>
-                </button>
+    <!-- BARRA RGB ANIMADA (FIXA NO TOPO) -->
+    <div class="rgb-bar"></div>
+
+    <!-- ================================================================
+         CABEÇALHO COM LOGO
+         ATENÇÃO: Substitua o placeholder abaixo pela sua logo.
+         Basta alterar o atributo 'src' para "logo.png"
+         ================================================================ -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <!-- LOGO PLACEHOLDER: Troque pelo caminho da sua imagem, ex: src="logo.png" -->
+                <img src="logo.png"
+                     alt="Logo Guamaprint" class="logo-img">
             </div>
         </div>
     </header>
 
-    <div class="main-container">
-        <aside class="categorias-sidebar" id="categoriasSidebar" aria-label="Categorias de produtos">
-            <h3><i class="fas fa-tags"></i> Categorias</h3>
-            <button class="categoria-item ativa" data-categoria="todos" aria-label="Mostrar todos os produtos"><i class="fas fa-th-large"></i> Todos</button>
-            <button class="categoria-item" data-categoria="adesivos" aria-label="Filtrar adesivos"><i class="fas fa-sticky-note"></i> Adesivos</button>
-            <button class="categoria-item" data-categoria="malharia" aria-label="Filtrar malharia"><i class="fas fa-tshirt"></i> Malharia</button>
-            <button class="categoria-item" data-categoria="sacolas" aria-label="Filtrar sacolas"><i class="fas fa-shopping-bag"></i> Sacolas</button>
-        </aside>
-
-        <main class="produtos-area">
-            <div class="busca-wrapper" role="search">
-                <input type="text" id="campoBusca" placeholder="🔎 Pesquisar produto..." aria-label="Buscar produtos">
-                <button id="botaoBusca" aria-label="Pesquisar"><i class="fas fa-search"></i> Buscar</button>
-            </div>
-            <div class="produtos-grid" id="produtosContainer">
-                <div style="text-align:center; width:100%; padding:2rem;">Carregando produtos...</div>
-            </div>
-        </main>
+    <!-- ================================================================
+         BARRA DE NAVEGAÇÃO CENTRAL (FIXA NO TOPO AO ROLAR)
+         ================================================================ -->
+    <div class="nav-regua-wrapper">
+        <nav class="nav-regua">
+            <ul class="nav-btns">
+                <!-- Botão que abre o menu lateral de categorias -->
+                <li><button class="nav-btn" id="btnCategorias"><i class="bi bi-grid-3x3-gap-fill"></i> Categorias</button></li>
+                <li class="nav-divider"></li>
+                <!-- Botão que expande a barra de busca -->
+                <li><button class="nav-btn" id="btnBusca"><i class="bi bi-search"></i> Busca</button></li>
+                <li class="nav-divider"></li>
+                <!-- Botão que abre o menu lateral institucional -->
+                <li><button class="nav-btn" id="btnMenu"><i class="bi bi-list"></i> Menu</button></li>
+            </ul>
+        </nav>
     </div>
 
-    <!-- Modal de produto -->
-    <div class="modal modal-produto" id="modalProduto" role="dialog" aria-modal="true">
-        <div class="modal-content">
-            <button class="modal-close" id="fecharModalProduto">&times;</button>
-            <div class="img-produto" id="modalIcone"></div>
-            <h3 id="modalNome"></h3>
-            <p id="modalDescricao"></p>
-            <div class="preco" id="modalPreco"></div>
-            <div class="quantidade-controle">
-                <button id="btnMenos" aria-label="Diminuir quantidade">−</button>
-                <span id="valorQuantidade">1</span>
-                <button id="btnMais" aria-label="Aumentar quantidade">+</button>
+    <!-- Barra de busca (oculta por padrão, controlada pelo botão Busca) -->
+    <div class="search-bar-wrapper">
+        <div class="search-bar-container" id="searchBarContainer">
+            <div class="search-bar-inner">
+                <input type="text" placeholder="Buscar produtos..." id="searchInput">
+                <button aria-label="Pesquisar"><i class="bi bi-search"></i></button>
             </div>
-            <button class="btn-adicionar" id="btnAdicionarCarrinho">Adicionar ao Carrinho</button>
         </div>
     </div>
 
-    <!-- Modal do carrinho -->
-    <div class="modal modal-carrinho" id="modalCarrinho" role="dialog" aria-modal="true">
-        <div class="modal-content">
-            <button class="modal-close" id="fecharModalCarrinho">&times;</button>
-            <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
-            <div id="listaCarrinho"></div>
-            <div class="carrinho-total" id="totalCarrinho"></div>
-            <button class="btn-finalizar" id="btnFinalizarWhatsApp">Finalizar pelo WhatsApp</button>
+    <!-- ================================================================
+         MENU LATERAL ESQUERDO (CATEGORIAS)
+         ================================================================ -->
+    <div class="offcanvas offcanvas-start offcanvas-custom" tabindex="-1" id="offcanvasCategorias">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Categorias</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item"><i class="bi bi-card-image"></i> Cartões de Visita</a>
+                <a class="list-group-item"><i class="bi bi-file-earmark-text"></i> Panfletos & Flyers</a>
+                <a class="list-group-item"><i class="bi bi-flag"></i> Banners & Lonas</a>
+                <a class="list-group-item"><i class="bi bi-stickies"></i> Adesivos & Etiquetas</a>
+                <a class="list-group-item"><i class="bi bi-book"></i> Cadernos & Blocos</a>
+                <a class="list-group-item"><i class="bi bi-envelope"></i> Envelopes & Pastas</a>
+                <a class="list-group-item"><i class="bi bi-box"></i> Embalagens</a>
+                <a class="list-group-item"><i class="bi bi-tag"></i> Tags & Rótulos</a>
+                <a class="list-group-item"><i class="bi bi-calendar-event"></i> Calendários</a>
+                <a class="list-group-item"><i class="bi bi-gift"></i> Brindes Personalizados</a>
+            </div>
         </div>
     </div>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-info">
-                <p><i class="fas fa-truck-fast"></i> Entregamos em todo Brasil</p>
-                <p><i class="fab fa-whatsapp"></i> Finalize o pedido pelo nosso WhatsApp</p>
+    <!-- ================================================================
+         MENU LATERAL DIREITO (INSTITUCIONAL)
+         ================================================================ -->
+    <div class="offcanvas offcanvas-end offcanvas-custom-right" tabindex="-1" id="offcanvasMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><i class="bi bi-list me-2"></i>Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item"><i class="bi bi-house-door"></i> Página Inicial</a>
+                <a class="list-group-item"><i class="bi bi-info-circle"></i> Sobre a Guamaprint</a>
+                <a class="list-group-item"><i class="bi bi-telephone"></i> Fale Conosco</a>
+                <a class="list-group-item"><i class="bi bi-truck"></i> Acompanhar Pedido</a>
+                <a class="list-group-item"><i class="bi bi-percent"></i> Promoções</a>
+                <a class="list-group-item"><i class="bi bi-question-circle"></i> Dúvidas Frequentes</a>
+                <a class="list-group-item"><i class="bi bi-person"></i> Minha Conta</a>
+                <a class="list-group-item"><i class="bi bi-geo-alt"></i> Nossas Lojas</a>
             </div>
-            <div class="footer-copy">© 2026 Guamaprint - Todos os direitos reservados</div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         CONTEÚDO PRINCIPAL
+         ================================================================ -->
+    <main class="main-content">
+        <!-- CARROSSEL DE BANNERS (ALINHADO COM OS PRODUTOS VIA CONTAINER) -->
+        <section class="carousel-section">
+            <div class="container">
+                <div id="mainCarousel" class="carousel slide carousel-banner" data-bs-ride="carousel" data-bs-touch="true">
+                    <!-- Indicadores de slide -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+                    </div>
+                    <!-- Slides do carrossel -->
+                    <div class="carousel-inner">
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="banner-slide slide-1">
+                                <span class="badge-promo-slide">-30%</span>
+                                <div class="banner-icon">🖨️</div>
+                                <h3>Cartões de Visita</h3>
+                                <p>A partir de R$ 29,90 – alta qualidade</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="carousel-item">
+                            <div class="banner-slide slide-2">
+                                <span class="badge-promo-slide">-25%</span>
+                                <div class="banner-icon">📰</div>
+                                <h3>Panfletos Promocionais</h3>
+                                <p>Milheiro com desconto especial</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="carousel-item">
+                            <div class="banner-slide slide-3">
+                                <span class="badge-promo-slide">-20%</span>
+                                <div class="banner-icon">🎈</div>
+                                <h3>Banners em Lona</h3>
+                                <p>Impressão resistente para exterior</p>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="carousel-item">
+                            <div class="banner-slide slide-4">
+                                <span class="badge-promo-slide">Frete Grátis</span>
+                                <div class="banner-icon">📦</div>
+                                <h3>Combo Gráfico</h3>
+                                <p>Peça acima de R$ 199 e ganhe frete</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Controles de navegação do carrossel -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PRODUTOS POR CATEGORIA -->
+        <section class="products-section">
+            <div class="container">
+                <!-- Categoria: Novidades -->
+                <h2 class="section-title">✨ Novidades</h2>
+                <p class="section-subtitle">Os lançamentos mais recentes para você</p>
+                <div class="row g-4 mb-5">
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">💳</div><div class="product-body"><h5>Cartão Premium</h5><p>Acabamento soft touch</p><span class="product-price">R$ 49,90 <small>R$ 69,90</small></span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📋</div><div class="product-body"><h5>Pasta Personalizada</h5><p>Design exclusivo</p><span class="product-price">R$ 18,90 <small>R$ 24,90</small></span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🏷️</div><div class="product-body"><h5>Etiqueta Transparente</h5><p>Alta aderência</p><span class="product-price">R$ 35,00</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📅</div><div class="product-body"><h5>Calendário 2026</h5><p>Wire-o personalizado</p><span class="product-price">R$ 27,90</span></div></div></div>
+                </div>
+
+                <!-- Categoria: Mais Vendidos -->
+                <h2 class="section-title">🔥 Mais Vendidos</h2>
+                <p class="section-subtitle">Os queridinhos dos nossos clientes</p>
+                <div class="row g-4 mb-5">
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🃏</div><div class="product-body"><h5>Cartão de Visita</h5><p>Couchê 300g, 1000 un.</p><span class="product-price">R$ 39,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📄</div><div class="product-body"><h5>Flyer A5</h5><p>5000 unidades</p><span class="product-price">R$ 89,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🎀</div><div class="product-body"><h5>Adesivo Vinil</h5><p>Recorte especial</p><span class="product-price">R$ 55,00</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🧾</div><div class="product-body"><h5>Bloco de Notas</h5><p>50 folhas, capa dura</p><span class="product-price">R$ 14,90</span></div></div></div>
+                </div>
+
+                <!-- Categoria: Para Sua Marca -->
+                <h2 class="section-title">🏢 Para Sua Marca</h2>
+                <p class="section-subtitle">Soluções completas para seu negócio</p>
+                <div class="row g-4 mb-5">
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📦</div><div class="product-body"><h5>Kit Empresarial</h5><p>Cartão, timbrado, envelope</p><span class="product-price">R$ 129,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🪧</div><div class="product-body"><h5>Placa de Sinalização</h5><p>PVC 3mm, UV</p><span class="product-price">R$ 75,00</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">👕</div><div class="product-body"><h5>Uniformes</h5><p>Bordado de qualidade</p><span class="product-price">R$ 42,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🛍️</div><div class="product-body"><h5>Sacola Personalizada</h5><p>Kraft ou plástico</p><span class="product-price">R$ 1,90/un</span></div></div></div>
+                </div>
+
+                <!-- Categoria: Produção Expressa -->
+                <h2 class="section-title">⚡ Produção Expressa</h2>
+                <p class="section-subtitle">Pronta em até 24 horas úteis</p>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🏎️</div><div class="product-body"><h5>Cartão Express</h5><p>Pronto no mesmo dia</p><span class="product-price">R$ 59,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">⚡</div><div class="product-body"><h5>Banner Urgente</h5><p>Retirada em 6h</p><span class="product-price">R$ 89,90</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🖼️</div><div class="product-body"><h5>Quadro Canvas</h5><p>Fine art, 24h</p><span class="product-price">R$ 110,00</span></div></div></div>
+                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📇</div><div class="product-body"><h5>Crachá Rápido</h5><p>PVC com cordão</p><span class="product-price">R$ 9,90</span></div></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================
+         RODAPÉ
+         ================================================================ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Coluna 1: Formas de pagamento -->
+                <div class="col-md-4">
+                    <h5><i class="bi bi-credit-card me-2"></i>Formas de Pagamento</h5>
+                    <div class="payment-icons">
+                        <i class="bi bi-credit-card-2-front" title="Cartão"></i>
+                        <i class="bi bi-cash" title="Dinheiro"></i>
+                        <i class="bi bi-bank" title="Boleto"></i>
+                        <i class="bi bi-qr-code" title="PIX"></i>
+                        <span style="color:#b09ccf; margin-left:6px; font-weight:500;">PIX</span>
+                    </div>
+                    <p class="mt-2 mb-0" style="font-size:0.8rem;">Parcele em até 12x sem juros</p>
+                </div>
+                <!-- Coluna 2: Redes sociais -->
+                <div class="col-md-4">
+                    <h5><i class="bi bi-share me-2"></i>Redes Sociais</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <!-- Coluna 3: Central de atendimento -->
+                <div class="col-md-4">
+                    <h5><i class="bi bi-headset me-2"></i>Central de Atendimento</h5>
+                    <ul class="contact-info list-unstyled">
+                        <li><i class="bi bi-clock"></i> Seg-Sex: 8h às 18h | Sáb: 8h às 12h</li>
+                        <li><i class="bi bi-telephone"></i> (11) 99999-9999</li>
+                        <li><i class="bi bi-whatsapp"></i> (11) 98888-8888</li>
+                        <li><i class="bi bi-envelope"></i> contato@guamaprint.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Linha final do rodapé -->
+            <div class="footer-bottom">
+                <p><strong>Guamaprint</strong> - Todos os direitos reservados © 2026.</p>
+                <p>CNPJ: 12.345.678/0001-99 - Rua Fictícia, 123 - Bairro Central - São Paulo/SP - CEP 01234-567</p>
+            </div>
         </div>
     </footer>
 
+    <!-- Scripts Bootstrap e JavaScript customizado -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Fallback atualizado com as novas categorias
-        const DADOS_FALLBACK = [
-            { id: 1, nome: "Adesivo Redondo Brilho", descricao: "Alta resistência, impressão full color", preco: 2.50, precoExibicao: "R$ 2,50/un", categoria: "adesivos", icone: "fas fa-circle" },
-            { id: 2, nome: "Adesivo Quadrado Fosco", descricao: "Acabamento premium, anti-risco", preco: 3.20, precoExibicao: "R$ 3,20/un", categoria: "adesivos", icone: "fas fa-square" },
-            { id: 3, nome: "Adesivo Transparente", descricao: "Efeito vinco, ideal para vidros", preco: 3.90, precoExibicao: "R$ 3,90/un", categoria: "adesivos", icone: "fas fa-eye" },
-            { id: 4, nome: "Adesivo Vinil Texturizado", descricao: "Toque aveludado, resistente a água", preco: 4.50, precoExibicao: "R$ 4,50/un", categoria: "adesivos", icone: "fas fa-grip-lines" },
-            { id: 5, nome: "Adesivo Resinado 3D", descricao: "Efeito alto-relevo, proteção UV", preco: 5.90, precoExibicao: "R$ 5,90/un", categoria: "adesivos", icone: "fas fa-cube" },
-            { id: 6, nome: "Camiseta 100% Algodão", descricao: "Tecido premium, diversas cores", preco: 39.90, precoExibicao: "R$ 39,90/un", categoria: "malharia", icone: "fas fa-tshirt" },
-            { id: 7, nome: "Regata Dry Fit", descricao: "Ideal para esportes, secagem rápida", preco: 34.90, precoExibicao: "R$ 34,90/un", categoria: "malharia", icone: "fas fa-running" },
-            { id: 8, nome: "Moletom Canguru", descricao: "Forro interno felpado, capuz duplo", preco: 89.90, precoExibicao: "R$ 89,90/un", categoria: "malharia", icone: "fas fa-hoodie" },
-            { id: 9, nome: "Jaqueta Corta-vento", descricao: "Leve, impermeável, bolsos laterais", preco: 119.90, precoExibicao: "R$ 119,90/un", categoria: "malharia", icone: "fas fa-wind" },
-            { id: 10, nome: "Bermuda Esportiva", descricao: "Elástica, cós ajustável, bolsos", preco: 49.90, precoExibicao: "R$ 49,90/un", categoria: "malharia", icone: "fas fa-bolt" },
-            { id: 11, nome: "Sacola Plástica Reforçada", descricao: "Alça fita, 30x40cm, até 6kg", preco: 0.85, precoExibicao: "R$ 0,85/un", categoria: "sacolas", icone: "fas fa-shopping-bag" },
-            { id: 12, nome: "Sacola Ecológica Biodegradável", descricao: "30x35cm, resistente, compostável", preco: 1.20, precoExibicao: "R$ 1,20/un", categoria: "sacolas", icone: "fas fa-leaf" },
-            { id: 13, nome: "Sacola Plástica Laminada", descricao: "Acabamento brilho, alta qualidade", preco: 1.50, precoExibicao: "R$ 1,50/un", categoria: "sacolas", icone: "fas fa-gem" },
-            { id: 14, nome: "Sacola Kraft Personalizada", descricao: "Papel pardo 80g, alça de cordão", preco: 2.30, precoExibicao: "R$ 2,30/un", categoria: "sacolas", icone: "fas fa-recycle" },
-            { id: 15, nome: "Sacola TNT Retornável", descricao: "Tecido não tecido, lavável, 40x45cm", preco: 4.90, precoExibicao: "R$ 4,90/un", categoria: "sacolas", icone: "fas fa-shopping-basket" }
-        ];
+        /*
+          ================================================================
+          CONTROLE DOS MENUS LATERAIS E BARRA DE BUSCA
+          ================================================================
+        */
+        (function() {
+            // Elementos da interface
+            const btnCategorias = document.getElementById('btnCategorias');
+            const btnBusca = document.getElementById('btnBusca');
+            const btnMenu = document.getElementById('btnMenu');
+            const searchBarContainer = document.getElementById('searchBarContainer');
+            const searchInput = document.getElementById('searchInput');
 
-        let produtos = [];
-        let categoriaAtiva = "todos";
-        let termoBusca = "";
-        let carrinho = JSON.parse(localStorage.getItem('carrinhoGuamaprint')) || [];
+            // Instâncias dos menus offcanvas do Bootstrap
+            const offcanvasCategorias = new bootstrap.Offcanvas(document.getElementById('offcanvasCategorias'));
+            const offcanvasMenu = new bootstrap.Offcanvas(document.getElementById('offcanvasMenu'));
 
-        const produtosContainer = document.getElementById("produtosContainer");
-        const campoBusca = document.getElementById("campoBusca");
-        const categoriasSidebar = document.getElementById("categoriasSidebar");
-
-        const modalProduto = document.getElementById("modalProduto");
-        const modalIcone = document.getElementById("modalIcone");
-        const modalNome = document.getElementById("modalNome");
-        const modalDescricao = document.getElementById("modalDescricao");
-        const modalPreco = document.getElementById("modalPreco");
-        const valorQuantidade = document.getElementById("valorQuantidade");
-        const btnMais = document.getElementById("btnMais");
-        const btnMenos = document.getElementById("btnMenos");
-        const btnAdicionarCarrinho = document.getElementById("btnAdicionarCarrinho");
-        let produtoSelecionado = null;
-        let quantidadeSelecionada = 1;
-
-        const btnCarrinho = document.getElementById("btnCarrinho");
-        const modalCarrinho = document.getElementById("modalCarrinho");
-        const listaCarrinho = document.getElementById("listaCarrinho");
-        const totalCarrinho = document.getElementById("totalCarrinho");
-        const carrinhoBadge = document.getElementById("carrinhoBadge");
-
-        // Event delegation para cards
-        produtosContainer.addEventListener("click", (e) => {
-            const card = e.target.closest(".card-produto");
-            if (card) {
-                const id = parseInt(card.dataset.id);
-                abrirModalProduto(id);
-            }
-        });
-
-        async function carregarProdutos() {
-            try {
-                const response = await fetch('produto.json');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                if (!Array.isArray(data)) throw new Error("Formato inválido");
-                produtos = data;
-            } catch (erro) {
-                console.warn("Usando dados fallback:", erro.message);
-                produtos = DADOS_FALLBACK;
-            } finally {
-                renderizarProdutos();
-            }
-        }
-
-        function filtrarProdutos() {
-            let filtrados = produtos;
-            if (categoriaAtiva !== "todos") filtrados = filtrados.filter(p => p.categoria === categoriaAtiva);
-            if (termoBusca.trim()) {
-                const busca = termoBusca.toLowerCase().trim();
-                filtrados = filtrados.filter(p => p.nome.toLowerCase().includes(busca));
-            }
-            return filtrados;
-        }
-
-        function renderizarProdutos() {
-            const filtrados = filtrarProdutos();
-            if (filtrados.length === 0) {
-                produtosContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem;">✨ Nenhum produto encontrado.</div>`;
-                return;
-            }
-            produtosContainer.innerHTML = filtrados.map(prod => `
-                <div class="card-produto" data-id="${prod.id}">
-                    <div class="img-produto"><i class="${prod.icone} fa-3x"></i></div>
-                    <div class="info-produto">
-                        <h4>${prod.nome}</h4>
-                        <p>${prod.descricao}</p>
-                        <div class="preco">${prod.precoExibicao || `R$ ${prod.preco.toFixed(2)}`}</div>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        function setCategoria(categoria) {
-            if (categoriaAtiva === categoria) return;
-            categoriaAtiva = categoria;
-            document.querySelectorAll(".categoria-item").forEach(btn => {
-                btn.classList.toggle("ativa", btn.dataset.categoria === categoria);
-            });
-            renderizarProdutos();
-        }
-
-        let debounceTimer;
-        function aplicarBusca() {
-            termoBusca = campoBusca.value;
-            renderizarProdutos();
-        }
-        function aoDigitar() {
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(aplicarBusca, 300);
-        }
-
-        // Modal de produto com + e -
-        function abrirModalProduto(id) {
-            produtoSelecionado = produtos.find(p => p.id === id);
-            if (!produtoSelecionado) return;
-            modalIcone.innerHTML = `<i class="${produtoSelecionado.icone} fa-3x"></i>`;
-            modalNome.textContent = produtoSelecionado.nome;
-            modalDescricao.textContent = produtoSelecionado.descricao;
-            modalPreco.textContent = produtoSelecionado.precoExibicao || `R$ ${produtoSelecionado.preco.toFixed(2)}`;
-            quantidadeSelecionada = 1;
-            valorQuantidade.textContent = quantidadeSelecionada;
-            modalProduto.classList.add('ativo');
-        }
-
-        function fecharModalProduto() {
-            modalProduto.classList.remove('ativo');
-            produtoSelecionado = null;
-        }
-
-        btnMais.addEventListener('click', () => {
-            if (quantidadeSelecionada < 100) {
-                quantidadeSelecionada++;
-                valorQuantidade.textContent = quantidadeSelecionada;
-            }
-        });
-
-        btnMenos.addEventListener('click', () => {
-            if (quantidadeSelecionada > 1) {
-                quantidadeSelecionada--;
-                valorQuantidade.textContent = quantidadeSelecionada;
-            }
-        });
-
-        btnAdicionarCarrinho.addEventListener('click', () => {
-            if (!produtoSelecionado) return;
-            adicionarAoCarrinho(produtoSelecionado, quantidadeSelecionada);
-            fecharModalProduto();
-        });
-
-        document.getElementById('fecharModalProduto').addEventListener('click', fecharModalProduto);
-        window.addEventListener('click', (e) => {
-            if (e.target === modalProduto) fecharModalProduto();
-        });
-
-        // Carrinho (inalterado)
-        function salvarCarrinho() {
-            localStorage.setItem('carrinhoGuamaprint', JSON.stringify(carrinho));
-        }
-
-        function adicionarAoCarrinho(produto, quantidade) {
-            const existente = carrinho.find(item => item.id === produto.id);
-            if (existente) {
-                existente.quantidade += quantidade;
-            } else {
-                carrinho.push({
-                    id: produto.id,
-                    nome: produto.nome,
-                    preco: produto.preco,
-                    precoExibicao: produto.precoExibicao || `R$ ${produto.preco.toFixed(2)}`,
-                    icone: produto.icone,
-                    quantidade: quantidade
-                });
-            }
-            salvarCarrinho();
-            atualizarBadgeCarrinho();
-        }
-
-        function removerDoCarrinho(id) {
-            carrinho = carrinho.filter(item => item.id !== id);
-            salvarCarrinho();
-            atualizarBadgeCarrinho();
-            renderizarCarrinho();
-        }
-
-        function atualizarBadgeCarrinho() {
-            const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
-            carrinhoBadge.textContent = totalItens;
-        }
-
-        function calcularTotal() {
-            return carrinho.reduce((acc, item) => acc + (item.preco * item.quantidade), 0);
-        }
-
-        function renderizarCarrinho() {
-            if (carrinho.length === 0) {
-                listaCarrinho.innerHTML = '<p>Seu carrinho está vazio.</p>';
-                totalCarrinho.textContent = '';
-            } else {
-                listaCarrinho.innerHTML = carrinho.map(item => `
-                    <div class="carrinho-item">
-                        <span><i class="${item.icone}"></i> ${item.nome} (${item.quantidade}x)</span>
-                        <span>R$ ${(item.preco * item.quantidade).toFixed(2)}</span>
-                        <button class="btn-remover" data-id="${item.id}">Remover</button>
-                    </div>
-                `).join('');
-                totalCarrinho.textContent = `Total: R$ ${calcularTotal().toFixed(2)}`;
-
-                document.querySelectorAll('.btn-remover').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        removerDoCarrinho(parseInt(btn.dataset.id));
-                    });
-                });
-            }
-        }
-
-        function abrirModalCarrinho() {
-            renderizarCarrinho();
-            modalCarrinho.classList.add('ativo');
-        }
-
-        function fecharModalCarrinho() {
-            modalCarrinho.classList.remove('ativo');
-        }
-
-        document.getElementById('fecharModalCarrinho').addEventListener('click', fecharModalCarrinho);
-        window.addEventListener('click', (e) => {
-            if (e.target === modalCarrinho) fecharModalCarrinho();
-        });
-
-        btnCarrinho.addEventListener('click', abrirModalCarrinho);
-
-        document.getElementById('btnFinalizarWhatsApp').addEventListener('click', () => {
-            if (carrinho.length === 0) return;
-            let mensagem = 'Olá, gostaria de pedir os seguintes produtos:%0A';
-            carrinho.forEach(item => {
-                mensagem += `- ${item.nome} (${item.quantidade}x) - R$ ${(item.preco * item.quantidade).toFixed(2)}%0A`;
-            });
-            mensagem += `%0ATotal: R$ ${calcularTotal().toFixed(2)}`;
-            window.open(`https://wa.me/5591993405232?text=${mensagem}`, '_blank');
-        });
-
-        function configurarEventos() {
-            categoriasSidebar.addEventListener("click", (e) => {
-                const btn = e.target.closest(".categoria-item");
-                if (btn) setCategoria(btn.dataset.categoria);
+            // Abre/fecha menu de categorias, fecha o menu oposto e a busca
+            btnCategorias.addEventListener('click', () => {
+                if (document.getElementById('offcanvasMenu').classList.contains('show')) {
+                    offcanvasMenu.hide();
+                }
+                offcanvasCategorias.toggle();
+                searchBarContainer.classList.remove('open');
             });
 
-            document.getElementById("botaoBusca").addEventListener("click", aplicarBusca);
-            campoBusca.addEventListener("keyup", (e) => { if (e.key === "Enter") aplicarBusca(); });
-            campoBusca.addEventListener("input", aoDigitar);
-        }
+            // Abre/fecha menu institucional, fecha o menu oposto e a busca
+            btnMenu.addEventListener('click', () => {
+                if (document.getElementById('offcanvasCategorias').classList.contains('show')) {
+                    offcanvasCategorias.hide();
+                }
+                offcanvasMenu.toggle();
+                searchBarContainer.classList.remove('open');
+            });
 
-        function init() {
-            configurarEventos();
-            carregarProdutos();
-            atualizarBadgeCarrinho();
-        }
-        init();
+            // Expande/recolhe a barra de busca e fecha os menus
+            btnBusca.addEventListener('click', () => {
+                if (document.getElementById('offcanvasCategorias').classList.contains('show')) offcanvasCategorias.hide();
+                if (document.getElementById('offcanvasMenu').classList.contains('show')) offcanvasMenu.hide();
+                const isOpen = searchBarContainer.classList.toggle('open');
+                if (isOpen) {
+                    setTimeout(() => searchInput.focus(), 400); // Foca no input após abrir
+                }
+            });
+
+            // Fecha a barra de busca ao pressionar ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && searchBarContainer.classList.contains('open')) {
+                    searchBarContainer.classList.remove('open');
+                    btnBusca.focus();
+                }
+            });
+
+            // Fecha a barra de busca ao clicar fora dela
+            document.addEventListener('click', (e) => {
+                if (searchBarContainer.classList.contains('open') &&
+                    !searchBarContainer.contains(e.target) &&
+                    e.target !== btnBusca && !btnBusca.contains(e.target)) {
+                    searchBarContainer.classList.remove('open');
+                }
+            });
+
+            // Simula uma pesquisa ao pressionar Enter na barra de busca
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const termo = searchInput.value.trim();
+                    if (termo) {
+                        alert('🔍 Buscando por: "' + termo + '" (simulação)');
+                        searchBarContainer.classList.remove('open');
+                        searchInput.value = '';
+                    }
+                }
+            });
+        })();
     </script>
 </body>
 </html>
