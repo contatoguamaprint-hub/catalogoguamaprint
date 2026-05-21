@@ -8,25 +8,30 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Inter (limpo e profissional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
         /* ================================================================
-           VARIÁVEIS GLOBAIS DE CORES E TAMANHOS
-           ================================================================ */
+           VARIÁVEIS GLOBAIS – paleta sóbria e profissional
+        ================================================================ */
         :root {
-            --preto-profundo: #0a0a0c; /* Fundo principal */
-            --preto-medio: #111116;    /* Fundo de cards e footer */
-            --roxo-espacial: #1a0a2e;  /* Elementos em destaque */
-            --roxo-medio: #2d1b4e;     /* Hover e barras */
-            --roxo-claro: #3d2a5c;     /* Detalhes */
-            --roxo-destaque: #6b3fa0;  /* Botões e links */
-            --roxo-brilho: #9b5de5;    /* Ícones e destaques */
-            --texto-claro: #e0dce8;    /* Texto principal */
-            --texto-cinza: #a09ab5;    /* Texto secundário */
-            --borda-roxa: #3d2a5c;     /* Bordas sutis */
-            --nav-max-width: 560px;    /* Largura da barra de navegação central */
+            --preto-profundo: #0a0a0c;
+            --preto-medio: #141418;
+            --roxo-espacial: #1a0a2e;
+            --roxo-medio: #2d1b4e;
+            --roxo-claro: #3d2a5c;
+            --roxo-destaque: #6b3fa0;
+            --roxo-brilho: #9b5de5;
+            --texto-claro: #e4e1ee;
+            --texto-cinza: #8e8a9e;
+            --borda: #2a2a30;
+            --menu-largura: 280px;
+            --nav-max-width: 520px;
+            --border-radius: 4px;      /* cantos retos e discretos */
+            --logo-altura-desktop: 90px;
+            --logo-altura-mobile: 70px;
         }
 
-        /* Reset básico */
         * {
             margin: 0;
             padding: 0;
@@ -36,26 +41,29 @@
         body {
             background-color: var(--preto-profundo);
             color: var(--texto-claro);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-weight: 400;
+            line-height: 1.5;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            letter-spacing: 0.01em;
         }
 
-        /* ── Barra RGB animada no topo ── */
+        /* ── Barra RGB (mantida como detalhe técnico) ── */
         .rgb-bar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            z-index: 1200; /* Acima de tudo */
-            height: 4px;
+            z-index: 1200;
+            height: 3px;
             background: linear-gradient(90deg,
-                    #ff0000, #ff8800, #ffff00, #00ff00,
-                    #00ffff, #0088ff, #0000ff, #8800ff, #ff00ff);
+                    #b388ff, #8c6eff, #7c4dff, #651fff,
+                    #536dfe, #448aff, #2979ff, #82b1ff);
             background-size: 200% 100%;
-            animation: rgb-flow 6s linear infinite;
-            box-shadow: 0 0 12px rgba(155, 93, 229, 0.6);
+            animation: rgb-flow 8s linear infinite;
+            box-shadow: none;
         }
 
         @keyframes rgb-flow {
@@ -63,56 +71,58 @@
             100% { background-position: 200% 50%; }
         }
 
-        /* ── Cabeçalho com a logo ── */
+        /* ── Cabeçalho transparente, logo com sombra suave ── */
         .site-header {
-            margin-top: 4px; /* Compensa a altura da barra RGB */
-            background: linear-gradient(180deg, var(--preto-medio) 0%, var(--preto-profundo) 100%);
-            padding: 20px 0 16px;
+            margin-top: 3px;
+            background: transparent;
+            padding: 28px 0 20px;
             text-align: center;
-            border-bottom: 1px solid var(--borda-roxa);
+            border-bottom: none;
             position: relative;
             z-index: 1000;
         }
         .logo-container {
             display: inline-block;
-            transition: transform 0.3s ease, filter 0.3s ease;
+            transition: transform 0.3s ease;
         }
-        .logo-container:hover {
-            transform: scale(1.04);
-            filter: drop-shadow(0 0 18px rgba(155, 93, 229, 0.7));
-        }
+        .logo-container:hover { transform: scale(1.02); }
         /*
-          LOGO DA EMPRESA
-          Substitua o src abaixo pelo caminho da sua imagem real.
-          Exemplo: src="logo.png"
+          Substitua "logo.png" pelo caminho real.
+          A sombra se adapta ao contorno da imagem (drop-shadow).
         */
         .logo-img {
-            height: 60px;          /* Altura fixa, a largura se ajusta automaticamente */
+            height: var(--logo-altura-desktop);
             width: auto;
-            max-width: 280px;      /* Limite máximo para não estourar em telas pequenas */
-            object-fit: contain;   /* Garante que a logo não distorça */
+            max-width: 300px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(110, 80, 160, 0.5));
+            transition: filter 0.3s ease;
+        }
+        .logo-container:hover .logo-img {
+            filter: drop-shadow(0 0 16px rgba(110, 80, 160, 0.8));
         }
 
-        /* ── Barra de navegação principal (régua centralizada) ── */
+        /* ── Navegação central (linhas retas) ── */
         .nav-regua-wrapper {
             position: sticky;
-            top: 4px;
+            top: 3px;
             z-index: 1050;
             display: flex;
             justify-content: center;
             padding: 0 16px;
+            background: transparent;
         }
         .nav-regua {
-            background: var(--roxo-espacial);
-            border: 1px solid rgba(155, 93, 229, 0.4);
-            border-radius: 30px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px rgba(107, 63, 160, 0.5);
+            background: rgba(20, 20, 28, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
             width: 100%;
             max-width: var(--nav-max-width);
-            margin: 8px 0;
-            backdrop-filter: blur(6px);
+            margin: 6px 0;
+            backdrop-filter: blur(8px);
         }
-        .nav-regua .nav-btns {
+        .nav-btns {
             display: flex;
             justify-content: space-around;
             align-items: center;
@@ -121,42 +131,39 @@
             list-style: none;
             height: 48px;
         }
-        .nav-regua .nav-btn {
+        .nav-btn {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             height: 100%;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: background 0.2s, color 0.2s;
             color: var(--texto-cinza);
             font-size: 0.9rem;
             font-weight: 500;
-            letter-spacing: 0.3px;
-            gap: 5px;
+            letter-spacing: 0.02em;
+            gap: 6px;
             background: none;
             border: none;
             outline: none;
             white-space: nowrap;
-            padding: 0 6px;
+            padding: 0 8px;
+            border-radius: 0;
         }
-        .nav-regua .nav-btn i { font-size: 1.2rem; }
-        .nav-regua .nav-btn:hover {
-            color: #fff;
-            background: rgba(155, 93, 229, 0.2);
-            border-radius: 30px;
-            text-shadow: 0 0 8px rgba(155, 93, 229, 0.9);
+        .nav-btn i { font-size: 1.1rem; }
+        .nav-btn:hover {
+            color: #ffffff;
+            background: rgba(110, 80, 160, 0.15);
         }
-        .nav-regua .nav-btn:active { background: rgba(155, 93, 229, 0.35); }
-        .nav-regua .nav-divider {
+        .nav-divider {
             width: 1px;
-            height: 24px;
-            background: rgba(155, 93, 229, 0.4);
-            border-radius: 1px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.15);
             flex-shrink: 0;
         }
 
-        /* Barra de busca expansível (abaixo da régua) */
+        /* Barra de busca (cor harmonizada com menus) */
         .search-bar-wrapper {
             display: flex;
             justify-content: center;
@@ -165,17 +172,18 @@
         .search-bar-container {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin 0.4s ease, padding 0.4s ease;
-            background: var(--roxo-medio);
-            border-radius: 30px;
+            transition: max-height 0.35s ease, margin 0.35s ease, padding 0.35s ease;
+            background: #1a1128;       /* tom próximo ao menu lateral */
+            border-radius: var(--border-radius);
             margin-top: 4px;
             width: 100%;
             max-width: var(--nav-max-width);
             padding: 0 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
         }
         .search-bar-container.open {
-            max-height: 70px;
+            max-height: 64px;
             margin-top: 8px;
             padding: 10px 16px;
         }
@@ -186,260 +194,292 @@
         }
         .search-bar-inner input {
             flex: 1;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--borda-roxa);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: #fff;
-            padding: 10px 16px;
-            border-radius: 30px;
+            padding: 10px 14px;
+            border-radius: var(--border-radius);
             font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: border-color 0.2s;
         }
         .search-bar-inner input:focus {
             border-color: var(--roxo-destaque);
-            box-shadow: 0 0 14px rgba(155, 93, 229, 0.5);
         }
-        .search-bar-inner input::placeholder { color: #7a7290; }
         .search-bar-inner button {
             background: var(--roxo-destaque);
             border: none;
             color: #fff;
-            border-radius: 50%;
+            border-radius: var(--border-radius);
             width: 38px;
             height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background 0.2s;
             flex-shrink: 0;
         }
-        .search-bar-inner button:hover {
-            background: var(--roxo-brilho);
-            box-shadow: 0 0 16px rgba(155, 93, 229, 0.8);
+        .search-bar-inner button:hover { background: #7b4fbf; }
+
+        /* ================================================================
+           ESTRUTURA FLEX COM MENUS QUE EMPURRAM O CONTEÚDO
+        ================================================================ */
+        .app-wrapper {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
         }
 
-        /* ── Offcanvas (menus laterais) ── */
-        .offcanvas {
-            z-index: 1070 !important; /* Garante sobreposição sobre o conteúdo */
-        }
-        .offcanvas-backdrop {
-            z-index: 1065 !important;
-        }
-        /* Estilo do menu esquerdo */
-        .offcanvas-custom {
-            background: linear-gradient(180deg, #120821 0%, #0a0514 100%);
+        .side-menu {
+            width: 0;
+            overflow: hidden;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #0e0a18;
             color: var(--texto-claro);
-            border-right: 1px solid var(--borda-roxa);
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-        /* Estilo do menu direito */
-        .offcanvas-custom-right {
-            background: linear-gradient(180deg, #120821 0%, #0a0514 100%);
-            color: var(--texto-claro);
-            border-left: 1px solid var(--borda-roxa);
+        .left-menu {
+            border-right: 1px solid rgba(255,255,255,0.05);
         }
-        .offcanvas-custom .offcanvas-header,
-        .offcanvas-custom-right .offcanvas-header {
-            border-bottom: 1px solid rgba(155, 93, 229, 0.3);
-            background: rgba(0, 0, 0, 0.4);
+        .right-menu {
+            border-left: 1px solid rgba(255,255,255,0.05);
+            margin-left: auto;               /* âncora na direita para expandir para a esquerda */
         }
-        .offcanvas-custom .offcanvas-title,
-        .offcanvas-custom-right .offcanvas-title {
+        .side-menu.open {
+            width: var(--menu-largura);
+        }
+
+        .side-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .side-menu-header h5 {
+            margin: 0;
             color: #fff;
             font-weight: 600;
-            letter-spacing: 1px;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
         }
-        .offcanvas-custom .btn-close,
-        .offcanvas-custom-right .btn-close {
-            filter: invert(1) brightness(1.8);
+        .btn-close-menu {
+            background: none;
+            border: none;
+            color: #9e9eae;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s;
         }
-        .offcanvas-body .list-group-item {
+        .btn-close-menu:hover { color: #fff; }
+
+        .side-menu-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+        .side-menu-body .list-group-item {
             background: transparent;
             border: none;
-            border-bottom: 1px solid rgba(155, 93, 229, 0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
             color: var(--texto-cinza);
             padding: 14px 20px;
-            font-size: 1rem;
-            transition: all 0.25s;
+            font-size: 0.95rem;
+            transition: background 0.2s, color 0.2s;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
+            border-radius: 0;
         }
-        .offcanvas-body .list-group-item:hover {
-            background: rgba(155, 93, 229, 0.15);
-            color: #fff;
+        .side-menu-body .list-group-item:hover {
+            background: rgba(110, 80, 160, 0.12);
+            color: #ffffff;
         }
-        .offcanvas-body .list-group-item i {
-            font-size: 1.2rem;
-            color: var(--roxo-brilho);
+        .side-menu-body .list-group-item i {
+            font-size: 1.1rem;
+            color: #8a80b0;
         }
+        .menu-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 20px;
+        }
+        .carrinho-item { font-weight: 500; }
 
-        /* ── Conteúdo principal ── */
+        /* Conteúdo principal */
         .main-content {
             flex: 1;
-            padding-bottom: 30px;
+            min-width: 0;
+            background: var(--preto-profundo);
+            transition: margin 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
         }
 
-        /*
-          CARROSSEL DE BANNERS (ESTILO MAIS QUADRADO - 4:3)
-          O carrossel está dentro de um container Bootstrap, alinhado com os produtos.
-        */
+        /* ================================================================
+           CARROSSEL DE BANNERS (formato contido, linhas retas)
+        ================================================================ */
         .carousel-section {
-            padding: 24px 0 8px; /* Ajuste de padding, o container já tem padding interno */
+            padding: 24px 16px 8px;
         }
         .carousel-banner {
-            border-radius: 24px;
+            border-radius: var(--border-radius);
             overflow: hidden;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            max-width: 860px;
             margin: 0 auto;
-            /* Não definimos largura máxima fixa; ela é limitada pelo container pai (Bootstrap) */
         }
         .banner-slide {
             width: 100%;
-            aspect-ratio: 4 / 3;  /* Proporção mais quadrada (antes era 16/7) */
-            background: linear-gradient(135deg, #1a0a2e, #2d1b4e);
+            aspect-ratio: 4 / 3;
+            background: #141418;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             text-align: center;
-            padding: 30px;
+            padding: 40px 30px;
             position: relative;
-            border-radius: 24px;
-            border: 2px solid rgba(155, 93, 229, 0.3);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.06);
         }
-        /* Variações de cores para cada slide */
-        .banner-slide.slide-1 { background: linear-gradient(135deg, #1a0a2e, #3d1a4e); }
-        .banner-slide.slide-2 { background: linear-gradient(135deg, #0d1b2a, #1b3a5c); }
-        .banner-slide.slide-3 { background: linear-gradient(135deg, #1a0a20, #3d1a40); }
-        .banner-slide.slide-4 { background: linear-gradient(135deg, #0f0a1e, #2a1a4e); }
+        .slide-1 { background: #1a1428; }
+        .slide-2 { background: #161e2c; }
+        .slide-3 { background: #1c1824; }
+        .slide-4 { background: #181e28; }
 
         .banner-slide .banner-icon {
-            font-size: 4.5rem;    /* Levemente reduzido para caber melhor no 4:3 */
-            margin-bottom: 12px;
-            filter: drop-shadow(0 8px 12px black);
+            font-size: 3.8rem;
+            margin-bottom: 14px;
+            opacity: 0.9;
         }
         .banner-slide h3 {
-            font-weight: 700;
-            font-size: 1.8rem;    /* Ajustado */
+            font-weight: 600;
+            font-size: 1.8rem;
             color: #fff;
             margin-bottom: 8px;
+            letter-spacing: -0.01em;
         }
         .banner-slide p {
             color: var(--texto-cinza);
-            font-size: 1.1rem;
+            font-size: 1rem;
             margin: 0;
+            font-weight: 400;
         }
         .badge-promo-slide {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #ff3c5c;
+            top: 18px;
+            right: 18px;
+            background: #c62828;
             color: #fff;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(255, 60, 92, 0.6);
-            z-index: 5;
+            padding: 6px 18px;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
-        /* Controles do carrossel */
         .carousel-control-prev, .carousel-control-next {
-            width: 48px;
-            height: 48px;
-            background: rgba(0,0,0,0.5);
-            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            background: rgba(0,0,0,0.55);
+            border-radius: 2px;
             top: 50%;
             transform: translateY(-50%);
-            margin: 0 12px;
-            backdrop-filter: blur(4px);
+            margin: 0 10px;
         }
         .carousel-indicators [data-bs-target] {
-            background-color: var(--roxo-brilho);
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin: 0 6px;
+            background-color: #8a80b0;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            margin: 0 5px;
         }
 
         /* ── Seção de produtos ── */
         .products-section {
-            padding: 20px 0 40px;
+            padding: 24px 16px 40px;
         }
         .section-title {
-            font-weight: 700;
-            font-size: 1.7rem;
+            font-weight: 600;
+            font-size: 1.5rem;
             margin-bottom: 6px;
-            color: #fff;
+            color: #ffffff;
             display: flex;
             align-items: center;
             gap: 10px;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.01em;
         }
         .section-title::after {
             content: '';
             flex: 1;
-            height: 2px;
-            background: linear-gradient(90deg, var(--roxo-brilho), transparent);
-            border-radius: 2px;
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+            margin-left: 8px;
         }
         .section-subtitle {
             color: var(--texto-cinza);
-            margin-bottom: 20px;
-            font-size: 0.95rem;
+            margin-bottom: 22px;
+            font-size: 0.9rem;
+            font-weight: 400;
         }
-        /* Cards de produto */
         .product-card {
-            background: var(--preto-medio);
-            border-radius: 16px;
+            background: #141418;
+            border-radius: var(--border-radius);
             overflow: hidden;
-            border: 1px solid rgba(155, 93, 229, 0.2);
-            transition: all 0.35s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: box-shadow 0.3s, transform 0.3s;
             height: 100%;
             display: flex;
             flex-direction: column;
             cursor: pointer;
         }
         .product-card:hover {
-            border-color: var(--roxo-destaque);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(155, 93, 229, 0.3);
-            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.1);
         }
-        .product-card .product-img {
-            height: 170px;
-            background: linear-gradient(135deg, #1a0a2e, #2d1b4e);
+        .product-img {
+            height: 160px;
+            background: #1a1a20;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.3rem;
-            color: var(--roxo-brilho);
+            font-size: 3rem;
+            color: #8a80b0;
         }
-        .product-card .product-body {
+        .product-body {
             padding: 16px;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
-        .product-card .product-body h5 {
+        .product-body h5 {
             font-weight: 600;
             color: #fff;
             margin-bottom: 4px;
             font-size: 1rem;
         }
-        .product-card .product-body p {
+        .product-body p {
             color: var(--texto-cinza);
             font-size: 0.85rem;
             margin: 0 0 12px;
             flex: 1;
         }
-        .product-card .product-price {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--roxo-brilho);
+        .product-price {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #b39ddb;
         }
-        .product-card .product-price small {
+        .product-price small {
             font-weight: 400;
             font-size: 0.75rem;
             color: var(--texto-cinza);
@@ -449,47 +489,45 @@
 
         /* ── Rodapé ── */
         .site-footer {
-            background: var(--preto-medio);
-            border-top: 2px solid var(--borda-roxa);
-            padding: 35px 0 20px;
+            background: #101014;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 32px 16px 18px;
             color: var(--texto-cinza);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
         .site-footer h5 {
             color: #fff;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 14px;
-            font-size: 1rem;
-            letter-spacing: 0.4px;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
         }
-        .site-footer .payment-icons i {
-            font-size: 1.7rem;
+        .payment-icons i {
+            font-size: 1.6rem;
             margin-right: 8px;
-            color: #b09ccf;
-            transition: color 0.3s;
+            color: #9e9eae;
+            transition: color 0.2s;
         }
-        .site-footer .payment-icons i:hover { color: #fff; }
-        .site-footer .social-icons a {
+        .payment-icons i:hover { color: #fff; }
+        .social-icons a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(155, 93, 229, 0.2);
-            color: #b09ccf;
-            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.06);
+            color: #9e9eae;
+            font-size: 1.1rem;
             margin-right: 8px;
-            transition: all 0.3s;
+            transition: all 0.2s;
             text-decoration: none;
         }
-        .site-footer .social-icons a:hover {
-            background: var(--roxo-destaque);
+        .social-icons a:hover {
+            background: #4a3a6a;
             color: #fff;
-            box-shadow: 0 0 14px rgba(155, 93, 229, 0.7);
-            transform: translateY(-2px);
         }
-        .site-footer .contact-info li {
+        .contact-info li {
             list-style: none;
             margin-bottom: 8px;
             display: flex;
@@ -497,70 +535,64 @@
             gap: 8px;
             font-weight: 400;
         }
-        .site-footer .contact-info i {
-            color: var(--roxo-brilho);
-            width: 20px;
-            text-align: center;
-        }
+        .contact-info i { color: #8a80b0; width: 18px; text-align: center; }
         .footer-bottom {
-            border-top: 1px solid rgba(155, 93, 229, 0.2);
-            margin-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            margin-top: 24px;
             padding-top: 14px;
             text-align: center;
-            font-size: 0.8rem;
-            color: #6e6580;
+            font-size: 0.75rem;
+            color: #6a6a72;
             font-weight: 400;
         }
-        .footer-bottom p { margin: 0; font-weight: 400; }
+        .footer-bottom p { margin: 0; }
         .footer-bottom strong { font-weight: 500; }
 
-        /* ── Responsividade ── */
+        /* ================================================================
+           MOBILE: menu empurra conteúdo para fora da tela (sem distorcer)
+           Controlado via classe 'menu-ativo' no body (adicionada por JS)
+        ================================================================ */
         @media (max-width: 768px) {
+            .logo-img {
+                height: var(--logo-altura-mobile);
+            }
+            .side-menu.open {
+                width: 100%;
+            }
+            .app-wrapper.menu-ativo .main-content {
+                display: none;            /* o conteúdo principal some completamente */
+            }
             .nav-regua .nav-btn { font-size: 0.8rem; }
-            .banner-slide h3 { font-size: 1.4rem; }
-            .banner-slide .banner-icon { font-size: 3.5rem; }
         }
     </style>
 </head>
 <body>
-
-    <!-- BARRA RGB ANIMADA (FIXA NO TOPO) -->
+    <!-- Barra RGB -->
     <div class="rgb-bar"></div>
 
-    <!-- ================================================================
-         CABEÇALHO COM LOGO
-         ATENÇÃO: Substitua o placeholder abaixo pela sua logo.
-         Basta alterar o atributo 'src' para "logo.png"
-         ================================================================ -->
+    <!-- Cabeçalho transparente com logo (substitua por "logo.png") -->
     <header class="site-header">
         <div class="container">
             <div class="logo-container">
-                <!-- LOGO PLACEHOLDER: Troque pelo caminho da sua imagem, ex: src="logo.png" -->
+                <!-- ⚠️ Altere o src para "logo.png" -->
                 <img src="logo.png"
                      alt="Logo Guamaprint" class="logo-img">
             </div>
         </div>
     </header>
 
-    <!-- ================================================================
-         BARRA DE NAVEGAÇÃO CENTRAL (FIXA NO TOPO AO ROLAR)
-         ================================================================ -->
+    <!-- Navegação -->
     <div class="nav-regua-wrapper">
         <nav class="nav-regua">
             <ul class="nav-btns">
-                <!-- Botão que abre o menu lateral de categorias -->
                 <li><button class="nav-btn" id="btnCategorias"><i class="bi bi-grid-3x3-gap-fill"></i> Categorias</button></li>
                 <li class="nav-divider"></li>
-                <!-- Botão que expande a barra de busca -->
                 <li><button class="nav-btn" id="btnBusca"><i class="bi bi-search"></i> Busca</button></li>
                 <li class="nav-divider"></li>
-                <!-- Botão que abre o menu lateral institucional -->
                 <li><button class="nav-btn" id="btnMenu"><i class="bi bi-list"></i> Menu</button></li>
             </ul>
         </nav>
     </div>
-
-    <!-- Barra de busca (oculta por padrão, controlada pelo botão Busca) -->
     <div class="search-bar-wrapper">
         <div class="search-bar-container" id="searchBarContainer">
             <div class="search-bar-inner">
@@ -570,170 +602,82 @@
         </div>
     </div>
 
-    <!-- ================================================================
-         MENU LATERAL ESQUERDO (CATEGORIAS)
-         ================================================================ -->
-    <div class="offcanvas offcanvas-start offcanvas-custom" tabindex="-1" id="offcanvasCategorias">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title"><i class="bi bi-grid-3x3-gap-fill me-2"></i>Categorias</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="list-group list-group-flush">
-                <a class="list-group-item"><i class="bi bi-card-image"></i> Cartões de Visita</a>
-                <a class="list-group-item"><i class="bi bi-file-earmark-text"></i> Panfletos & Flyers</a>
-                <a class="list-group-item"><i class="bi bi-flag"></i> Banners & Lonas</a>
-                <a class="list-group-item"><i class="bi bi-stickies"></i> Adesivos & Etiquetas</a>
-                <a class="list-group-item"><i class="bi bi-book"></i> Cadernos & Blocos</a>
-                <a class="list-group-item"><i class="bi bi-envelope"></i> Envelopes & Pastas</a>
-                <a class="list-group-item"><i class="bi bi-box"></i> Embalagens</a>
-                <a class="list-group-item"><i class="bi bi-tag"></i> Tags & Rótulos</a>
-                <a class="list-group-item"><i class="bi bi-calendar-event"></i> Calendários</a>
-                <a class="list-group-item"><i class="bi bi-gift"></i> Brindes Personalizados</a>
+    <!-- Corpo flexível com menus laterais -->
+    <div class="app-wrapper" id="appWrapper">
+        <!-- Menu esquerdo (categorias) -->
+        <aside class="side-menu left-menu" id="menuEsquerdo">
+            <div class="side-menu-header">
+                <h5><i class="bi bi-grid-3x3-gap-fill me-2"></i>Categorias</h5>
+                <button class="btn-close-menu" id="closeEsquerdo">&times;</button>
             </div>
-        </div>
+            <div class="side-menu-body">
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item"><i class="bi bi-card-image"></i> Cartões de Visita</a>
+                    <a class="list-group-item"><i class="bi bi-file-earmark-text"></i> Panfletos & Flyers</a>
+                    <a class="list-group-item"><i class="bi bi-flag"></i> Banners & Lonas</a>
+                    <a class="list-group-item"><i class="bi bi-stickies"></i> Adesivos & Etiquetas</a>
+                    <a class="list-group-item"><i class="bi bi-book"></i> Cadernos & Blocos</a>
+                    <a class="list-group-item"><i class="bi bi-envelope"></i> Envelopes & Pastas</a>
+                    <a class="list-group-item"><i class="bi bi-box"></i> Embalagens</a>
+                    <a class="list-group-item"><i class="bi bi-tag"></i> Tags & Rótulos</a>
+                    <a class="list-group-item"><i class="bi bi-calendar-event"></i> Calendários</a>
+                    <a class="list-group-item"><i class="bi bi-gift"></i> Brindes Personalizados</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content" id="mainContent">
+            <section class="carousel-section">
+                <div class="container">
+                    <div id="mainCarousel" class="carousel slide carousel-banner" data-bs-ride="carousel" data-bs-touch="true">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active"><div class="banner-slide slide-1"><span class="badge-promo-slide">-30%</span><div class="banner-icon">🖨️</div><h3>Cartões de Visita</h3><p>A partir de R$ 29,90</p></div></div>
+                            <div class="carousel-item"><div class="banner-slide slide-2"><span class="badge-promo-slide">-25%</span><div class="banner-icon">📰</div><h3>Panfletos Promocionais</h3><p>Milheiro com desconto</p></div></div>
+                            <div class="carousel-item"><div class="banner-slide slide-3"><span class="badge-promo-slide">-20%</span><div class="banner-icon">🎈</div><h3>Banners em Lona</h3><p>Impressão resistente</p></div></div>
+                            <div class="carousel-item"><div class="banner-slide slide-4"><span class="badge-promo-slide">Frete Grátis</span><div class="banner-icon">📦</div><h3>Combo Gráfico</h3><p>Acima de R$ 199</p></div></div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products-section">
+                <div class="container" id="productsContainer"></div>
+            </section>
+        </main>
+
+        <!-- Menu direito (institucional + carrinho) -->
+        <aside class="side-menu right-menu" id="menuDireito">
+            <div class="side-menu-header">
+                <h5><i class="bi bi-list me-2"></i>Menu</h5>
+                <button class="btn-close-menu" id="closeDireito">&times;</button>
+            </div>
+            <div class="side-menu-body">
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item"><i class="bi bi-info-circle"></i> Sobre a Guamaprint</a>
+                    <a class="list-group-item"><i class="bi bi-telephone"></i> Fale Conosco</a>
+                    <a class="list-group-item"><i class="bi bi-question-circle"></i> Dúvidas Frequentes</a>
+                    <a class="list-group-item"><i class="bi bi-person"></i> Minha Conta</a>
+                    <a class="list-group-item"><i class="bi bi-geo-alt"></i> Nossas Lojas</a>
+                    <div class="menu-divider"></div>
+                    <a class="list-group-item carrinho-item"><i class="bi bi-cart3"></i> Carrinho <span class="badge bg-secondary ms-auto">0</span></a>
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <!-- ================================================================
-         MENU LATERAL DIREITO (INSTITUCIONAL)
-         ================================================================ -->
-    <div class="offcanvas offcanvas-end offcanvas-custom-right" tabindex="-1" id="offcanvasMenu">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title"><i class="bi bi-list me-2"></i>Menu</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="list-group list-group-flush">
-                <a class="list-group-item"><i class="bi bi-house-door"></i> Página Inicial</a>
-                <a class="list-group-item"><i class="bi bi-info-circle"></i> Sobre a Guamaprint</a>
-                <a class="list-group-item"><i class="bi bi-telephone"></i> Fale Conosco</a>
-                <a class="list-group-item"><i class="bi bi-truck"></i> Acompanhar Pedido</a>
-                <a class="list-group-item"><i class="bi bi-percent"></i> Promoções</a>
-                <a class="list-group-item"><i class="bi bi-question-circle"></i> Dúvidas Frequentes</a>
-                <a class="list-group-item"><i class="bi bi-person"></i> Minha Conta</a>
-                <a class="list-group-item"><i class="bi bi-geo-alt"></i> Nossas Lojas</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================================
-         CONTEÚDO PRINCIPAL
-         ================================================================ -->
-    <main class="main-content">
-        <!-- CARROSSEL DE BANNERS (ALINHADO COM OS PRODUTOS VIA CONTAINER) -->
-        <section class="carousel-section">
-            <div class="container">
-                <div id="mainCarousel" class="carousel slide carousel-banner" data-bs-ride="carousel" data-bs-touch="true">
-                    <!-- Indicadores de slide -->
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
-                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
-                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
-                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
-                    </div>
-                    <!-- Slides do carrossel -->
-                    <div class="carousel-inner">
-                        <!-- Slide 1 -->
-                        <div class="carousel-item active">
-                            <div class="banner-slide slide-1">
-                                <span class="badge-promo-slide">-30%</span>
-                                <div class="banner-icon">🖨️</div>
-                                <h3>Cartões de Visita</h3>
-                                <p>A partir de R$ 29,90 – alta qualidade</p>
-                            </div>
-                        </div>
-                        <!-- Slide 2 -->
-                        <div class="carousel-item">
-                            <div class="banner-slide slide-2">
-                                <span class="badge-promo-slide">-25%</span>
-                                <div class="banner-icon">📰</div>
-                                <h3>Panfletos Promocionais</h3>
-                                <p>Milheiro com desconto especial</p>
-                            </div>
-                        </div>
-                        <!-- Slide 3 -->
-                        <div class="carousel-item">
-                            <div class="banner-slide slide-3">
-                                <span class="badge-promo-slide">-20%</span>
-                                <div class="banner-icon">🎈</div>
-                                <h3>Banners em Lona</h3>
-                                <p>Impressão resistente para exterior</p>
-                            </div>
-                        </div>
-                        <!-- Slide 4 -->
-                        <div class="carousel-item">
-                            <div class="banner-slide slide-4">
-                                <span class="badge-promo-slide">Frete Grátis</span>
-                                <div class="banner-icon">📦</div>
-                                <h3>Combo Gráfico</h3>
-                                <p>Peça acima de R$ 199 e ganhe frete</p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Controles de navegação do carrossel -->
-                    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO DE PRODUTOS POR CATEGORIA -->
-        <section class="products-section">
-            <div class="container">
-                <!-- Categoria: Novidades -->
-                <h2 class="section-title">✨ Novidades</h2>
-                <p class="section-subtitle">Os lançamentos mais recentes para você</p>
-                <div class="row g-4 mb-5">
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">💳</div><div class="product-body"><h5>Cartão Premium</h5><p>Acabamento soft touch</p><span class="product-price">R$ 49,90 <small>R$ 69,90</small></span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📋</div><div class="product-body"><h5>Pasta Personalizada</h5><p>Design exclusivo</p><span class="product-price">R$ 18,90 <small>R$ 24,90</small></span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🏷️</div><div class="product-body"><h5>Etiqueta Transparente</h5><p>Alta aderência</p><span class="product-price">R$ 35,00</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📅</div><div class="product-body"><h5>Calendário 2026</h5><p>Wire-o personalizado</p><span class="product-price">R$ 27,90</span></div></div></div>
-                </div>
-
-                <!-- Categoria: Mais Vendidos -->
-                <h2 class="section-title">🔥 Mais Vendidos</h2>
-                <p class="section-subtitle">Os queridinhos dos nossos clientes</p>
-                <div class="row g-4 mb-5">
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🃏</div><div class="product-body"><h5>Cartão de Visita</h5><p>Couchê 300g, 1000 un.</p><span class="product-price">R$ 39,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📄</div><div class="product-body"><h5>Flyer A5</h5><p>5000 unidades</p><span class="product-price">R$ 89,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🎀</div><div class="product-body"><h5>Adesivo Vinil</h5><p>Recorte especial</p><span class="product-price">R$ 55,00</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🧾</div><div class="product-body"><h5>Bloco de Notas</h5><p>50 folhas, capa dura</p><span class="product-price">R$ 14,90</span></div></div></div>
-                </div>
-
-                <!-- Categoria: Para Sua Marca -->
-                <h2 class="section-title">🏢 Para Sua Marca</h2>
-                <p class="section-subtitle">Soluções completas para seu negócio</p>
-                <div class="row g-4 mb-5">
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📦</div><div class="product-body"><h5>Kit Empresarial</h5><p>Cartão, timbrado, envelope</p><span class="product-price">R$ 129,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🪧</div><div class="product-body"><h5>Placa de Sinalização</h5><p>PVC 3mm, UV</p><span class="product-price">R$ 75,00</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">👕</div><div class="product-body"><h5>Uniformes</h5><p>Bordado de qualidade</p><span class="product-price">R$ 42,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🛍️</div><div class="product-body"><h5>Sacola Personalizada</h5><p>Kraft ou plástico</p><span class="product-price">R$ 1,90/un</span></div></div></div>
-                </div>
-
-                <!-- Categoria: Produção Expressa -->
-                <h2 class="section-title">⚡ Produção Expressa</h2>
-                <p class="section-subtitle">Pronta em até 24 horas úteis</p>
-                <div class="row g-4">
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🏎️</div><div class="product-body"><h5>Cartão Express</h5><p>Pronto no mesmo dia</p><span class="product-price">R$ 59,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">⚡</div><div class="product-body"><h5>Banner Urgente</h5><p>Retirada em 6h</p><span class="product-price">R$ 89,90</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">🖼️</div><div class="product-body"><h5>Quadro Canvas</h5><p>Fine art, 24h</p><span class="product-price">R$ 110,00</span></div></div></div>
-                    <div class="col-6 col-md-3"><div class="product-card"><div class="product-img">📇</div><div class="product-body"><h5>Crachá Rápido</h5><p>PVC com cordão</p><span class="product-price">R$ 9,90</span></div></div></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ================================================================
-         RODAPÉ
-         ================================================================ -->
+    <!-- Rodapé -->
     <footer class="site-footer">
         <div class="container">
             <div class="row g-4">
-                <!-- Coluna 1: Formas de pagamento -->
                 <div class="col-md-4">
                     <h5><i class="bi bi-credit-card me-2"></i>Formas de Pagamento</h5>
                     <div class="payment-icons">
@@ -741,11 +685,10 @@
                         <i class="bi bi-cash" title="Dinheiro"></i>
                         <i class="bi bi-bank" title="Boleto"></i>
                         <i class="bi bi-qr-code" title="PIX"></i>
-                        <span style="color:#b09ccf; margin-left:6px; font-weight:500;">PIX</span>
+                        <span style="color:#9e9eae; margin-left:6px; font-weight:500;">PIX</span>
                     </div>
                     <p class="mt-2 mb-0" style="font-size:0.8rem;">Parcele em até 12x sem juros</p>
                 </div>
-                <!-- Coluna 2: Redes sociais -->
                 <div class="col-md-4">
                     <h5><i class="bi bi-share me-2"></i>Redes Sociais</h5>
                     <div class="social-icons">
@@ -756,7 +699,6 @@
                         <a href="#"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
-                <!-- Coluna 3: Central de atendimento -->
                 <div class="col-md-4">
                     <h5><i class="bi bi-headset me-2"></i>Central de Atendimento</h5>
                     <ul class="contact-info list-unstyled">
@@ -767,7 +709,6 @@
                     </ul>
                 </div>
             </div>
-            <!-- Linha final do rodapé -->
             <div class="footer-bottom">
                 <p><strong>Guamaprint</strong> - Todos os direitos reservados © 2026.</p>
                 <p>CNPJ: 12.345.678/0001-99 - Rua Fictícia, 123 - Bairro Central - São Paulo/SP - CEP 01234-567</p>
@@ -775,63 +716,63 @@
         </div>
     </footer>
 
-    <!-- Scripts Bootstrap e JavaScript customizado -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        /*
-          ================================================================
-          CONTROLE DOS MENUS LATERAIS E BARRA DE BUSCA
-          ================================================================
-        */
+        /* ================================================================
+           CONTROLE DOS MENUS, BUSCA E PRODUTOS
+        ================================================================ */
         (function() {
-            // Elementos da interface
             const btnCategorias = document.getElementById('btnCategorias');
-            const btnBusca = document.getElementById('btnBusca');
             const btnMenu = document.getElementById('btnMenu');
+            const btnBusca = document.getElementById('btnBusca');
             const searchBarContainer = document.getElementById('searchBarContainer');
             const searchInput = document.getElementById('searchInput');
+            const menuEsquerdo = document.getElementById('menuEsquerdo');
+            const menuDireito = document.getElementById('menuDireito');
+            const closeEsquerdo = document.getElementById('closeEsquerdo');
+            const closeDireito = document.getElementById('closeDireito');
+            const appWrapper = document.getElementById('appWrapper');
 
-            // Instâncias dos menus offcanvas do Bootstrap
-            const offcanvasCategorias = new bootstrap.Offcanvas(document.getElementById('offcanvasCategorias'));
-            const offcanvasMenu = new bootstrap.Offcanvas(document.getElementById('offcanvasMenu'));
+            // Fecha ambos os menus e remove classe mobile
+            function closeBothMenus() {
+                menuEsquerdo.classList.remove('open');
+                menuDireito.classList.remove('open');
+                appWrapper.classList.remove('menu-ativo');
+            }
 
-            // Abre/fecha menu de categorias, fecha o menu oposto e a busca
-            btnCategorias.addEventListener('click', () => {
-                if (document.getElementById('offcanvasMenu').classList.contains('show')) {
-                    offcanvasMenu.hide();
+            // Alterna um menu, fechando o outro
+            function toggleMenu(menu) {
+                if (menu === menuEsquerdo) {
+                    menuDireito.classList.remove('open');
+                } else {
+                    menuEsquerdo.classList.remove('open');
                 }
-                offcanvasCategorias.toggle();
-                searchBarContainer.classList.remove('open');
-            });
-
-            // Abre/fecha menu institucional, fecha o menu oposto e a busca
-            btnMenu.addEventListener('click', () => {
-                if (document.getElementById('offcanvasCategorias').classList.contains('show')) {
-                    offcanvasCategorias.hide();
+                menu.classList.toggle('open');
+                // Atualiza classe para mobile (some com conteúdo se algum menu estiver aberto)
+                if (menuEsquerdo.classList.contains('open') || menuDireito.classList.contains('open')) {
+                    appWrapper.classList.add('menu-ativo');
+                } else {
+                    appWrapper.classList.remove('menu-ativo');
                 }
-                offcanvasMenu.toggle();
-                searchBarContainer.classList.remove('open');
-            });
+            }
 
-            // Expande/recolhe a barra de busca e fecha os menus
+            btnCategorias.addEventListener('click', () => { toggleMenu(menuEsquerdo); searchBarContainer.classList.remove('open'); });
+            btnMenu.addEventListener('click', () => { toggleMenu(menuDireito); searchBarContainer.classList.remove('open'); });
+            closeEsquerdo.addEventListener('click', () => { menuEsquerdo.classList.remove('open'); appWrapper.classList.remove('menu-ativo'); });
+            closeDireito.addEventListener('click', () => { menuDireito.classList.remove('open'); appWrapper.classList.remove('menu-ativo'); });
+
             btnBusca.addEventListener('click', () => {
-                if (document.getElementById('offcanvasCategorias').classList.contains('show')) offcanvasCategorias.hide();
-                if (document.getElementById('offcanvasMenu').classList.contains('show')) offcanvasMenu.hide();
+                closeBothMenus();
                 const isOpen = searchBarContainer.classList.toggle('open');
-                if (isOpen) {
-                    setTimeout(() => searchInput.focus(), 400); // Foca no input após abrir
-                }
+                if (isOpen) setTimeout(() => searchInput.focus(), 300);
             });
-
-            // Fecha a barra de busca ao pressionar ESC
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && searchBarContainer.classList.contains('open')) {
                     searchBarContainer.classList.remove('open');
                     btnBusca.focus();
                 }
             });
-
-            // Fecha a barra de busca ao clicar fora dela
             document.addEventListener('click', (e) => {
                 if (searchBarContainer.classList.contains('open') &&
                     !searchBarContainer.contains(e.target) &&
@@ -839,18 +780,89 @@
                     searchBarContainer.classList.remove('open');
                 }
             });
-
-            // Simula uma pesquisa ao pressionar Enter na barra de busca
             searchInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     const termo = searchInput.value.trim();
                     if (termo) {
-                        alert('🔍 Buscando por: "' + termo + '" (simulação)');
+                        alert('🔍 Buscando por: "' + termo + '"');
                         searchBarContainer.classList.remove('open');
                         searchInput.value = '';
                     }
                 }
             });
+
+            // Fechar menus ao clicar fora (desktop)
+            document.addEventListener('click', (e) => {
+                if (menuEsquerdo.classList.contains('open') &&
+                    !menuEsquerdo.contains(e.target) &&
+                    e.target !== btnCategorias && !btnCategorias.contains(e.target)) {
+                    menuEsquerdo.classList.remove('open');
+                    appWrapper.classList.remove('menu-ativo');
+                }
+                if (menuDireito.classList.contains('open') &&
+                    !menuDireito.contains(e.target) &&
+                    e.target !== btnMenu && !btnMenu.contains(e.target)) {
+                    menuDireito.classList.remove('open');
+                    appWrapper.classList.remove('menu-ativo');
+                }
+            });
+
+            // Produtos (dados estáticos)
+            const produtosData = {
+                categorias: [
+                    { nome: "Novidades", descricao: "Os lançamentos mais recentes para você", produtos: [
+                        { nome: "Cartão Premium", descricao: "Acabamento soft touch e verniz localizado", preco: 49.90, precoAntigo: 69.90, emoji: "💳" },
+                        { nome: "Pasta Personalizada", descricao: "Design exclusivo com bolso interno", preco: 18.90, precoAntigo: 24.90, emoji: "📋" },
+                        { nome: "Etiqueta Transparente", descricao: "Alta aderência", preco: 35.00, precoAntigo: null, emoji: "🏷️" },
+                        { nome: "Calendário 2026", descricao: "Wire-o com fotos personalizadas", preco: 27.90, precoAntigo: null, emoji: "📅" }
+                    ]},
+                    { nome: "Mais Vendidos", descricao: "Os queridinhos dos nossos clientes", produtos: [
+                        { nome: "Cartão de Visita", descricao: "Couchê 300g, 1000 un.", preco: 39.90, precoAntigo: null, emoji: "🃏" },
+                        { nome: "Flyer A5", descricao: "5000 unidades, papel offset", preco: 89.90, precoAntigo: null, emoji: "📄" },
+                        { nome: "Adesivo Vinil", descricao: "Recorte especial", preco: 55.00, precoAntigo: null, emoji: "🎀" },
+                        { nome: "Bloco de Notas", descricao: "50 folhas, capa personalizada", preco: 14.90, precoAntigo: null, emoji: "🧾" }
+                    ]},
+                    { nome: "Para Sua Marca", descricao: "Soluções completas para seu negócio", produtos: [
+                        { nome: "Kit Empresarial", descricao: "Cartão, timbrado e envelope", preco: 129.90, precoAntigo: null, emoji: "📦" },
+                        { nome: "Placa de Sinalização", descricao: "PVC 3mm, impressão UV", preco: 75.00, precoAntigo: null, emoji: "🪧" },
+                        { nome: "Uniformes", descricao: "Bordado de qualidade", preco: 42.90, precoAntigo: null, emoji: "👕" },
+                        { nome: "Sacola Personalizada", descricao: "Kraft ou plástico", preco: 1.90, precoAntigo: null, emoji: "🛍️" }
+                    ]},
+                    { nome: "Produção Expressa", descricao: "Pronta em até 24 horas úteis", produtos: [
+                        { nome: "Cartão Express", descricao: "Pronto no mesmo dia", preco: 59.90, precoAntigo: null, emoji: "🏎️" },
+                        { nome: "Banner Urgente", descricao: "Retirada em 6h", preco: 89.90, precoAntigo: null, emoji: "⚡" },
+                        { nome: "Quadro Canvas", descricao: "Fine art, 24h", preco: 110.00, precoAntigo: null, emoji: "🖼️" },
+                        { nome: "Crachá Rápido", descricao: "PVC com cordão", preco: 9.90, precoAntigo: null, emoji: "📇" }
+                    ]}
+                ]
+            };
+
+            const container = document.getElementById('productsContainer');
+            function renderProducts() {
+                let html = '';
+                produtosData.categorias.forEach(cat => {
+                    html += `<h2 class="section-title">${cat.nome}</h2>`;
+                    html += `<p class="section-subtitle">${cat.descricao}</p>`;
+                    html += `<div class="row g-4 mb-5">`;
+                    cat.produtos.forEach(prod => {
+                        const precoAntigo = prod.precoAntigo ? `<small>R$ ${prod.precoAntigo.toFixed(2)}</small>` : '';
+                        html += `
+                            <div class="col-6 col-md-3">
+                                <div class="product-card">
+                                    <div class="product-img">${prod.emoji}</div>
+                                    <div class="product-body">
+                                        <h5>${prod.nome}</h5>
+                                        <p>${prod.descricao}</p>
+                                        <span class="product-price">R$ ${prod.preco.toFixed(2)} ${precoAntigo}</span>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+                    html += `</div>`;
+                });
+                container.innerHTML = html;
+            }
+            renderProducts();
         })();
     </script>
 </body>
